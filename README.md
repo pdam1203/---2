@@ -63,3 +63,11 @@ JDK 25 컴파일과 Lombok 처리를 확인했다. 격리된 MySQL 8.0.44에 예
 | 4 | 이철수 | 22 | 남 |
 
 이 조회 결과를 테스트용 리포지토리에 공급해 서비스·컨트롤러·Thymeleaf를 검증했다. 포트폴리오, 2주차 화면 세 개, 기술 상세 네 개, 단일·전체 조회 두 개가 모두 200을 반환했다. 실제 PC의 MySQL과 Spring 사이의 JDBC 연결은 작업 환경의 로컬 네트워크 제한으로 확인하지 못했다.
+
+## 5주차 회원 인증
+
+기존 start-week4.cmd로 현재 버전을 실행한다. /signup에서 회원을 만들고 /login에서 로그인한다. 비밀번호 불일치와 중복 아이디는 저장 전에 검사한다. 신규 회원은 USER이며 DB에는 BCrypt 해시를 저장한다. 로그인하기 전에 /testdb에 접근하면 로그인 성공 후 원래 페이지로 돌아온다. 로그아웃은 POST 폼으로 처리한다.
+
+로그인 상태 유지는 7일이다. 같은 서버에서 브라우저를 닫고 다시 열어 확인한다. 서버 재시작 뒤에도 쿠키를 유지하려면 프로젝트 루트의 application-secret.properties에 app.remember-key를 개인 난수 키로 설정하거나 REMEMBER_ME_KEY 환경 변수를 지정한다. 미지정 시 실행할 때마다 임시 키를 사용한다. DB 계정은 같은 비공개 파일의 spring.datasource.username, spring.datasource.password 또는 DB_USER, DB_PASSWORD 환경 변수로 설정할 수 있다. 개인 설정 파일은 Git과 배포 ZIP에서 제외한다.
+
+제공된 login.html·signup.html과 POM 의존성을 사용했다. 기존 메인에는 제공된 내비게이션과 스타일을 적용했다.
