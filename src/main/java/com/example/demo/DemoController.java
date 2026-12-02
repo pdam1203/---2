@@ -11,6 +11,11 @@ public class DemoController {
         return "index";
     }
 
+    @GetMapping("/week2")
+    public String week2() {
+        return "week2";
+    }
+
     @GetMapping("/hello")
     public String hello(Model model) {
         model.addAttribute("data", "반갑습니다.");

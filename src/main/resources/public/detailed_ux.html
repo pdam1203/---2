@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <meta name="description" content="웹 개발 기술 스택 상세 소개 페이지">
+        <meta name="author" content="TemplateMo">
+
+        <title>게임 UX | 박진우</title>
+
+        <!-- CSS FILES : 메인화면(index.html)과 동일한 파일을 그대로 사용해야 색상/폰트가 일치한다 -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+        <link href="/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+        <link href="/css/templatemo-first-portfolio-style.css" rel="stylesheet">
+
+        <!-- 이 페이지에서만 쓰는 추가 스타일.
+             원본 CSS는 건드리지 않고, 변수(:root)만 재사용해서 색감을 그대로 이어간다. -->
+        <style>
+            /* 밝은 배경 위에서 쓰기 위한 진한 강조색.
+               원본 민트(#14B789)는 흰 배경에서 대비가 낮아 작은 글씨에 부적합하다. */
+            :root {
+                --accent-dark: #0e7a5a;
+            }
+
+            /* ----- 상단 네비게이션 (밝은 배경용) -----
+               원본 .navbar 는 배경이 투명 + 글자/테두리가 흰색이라
+               컬러 히어로가 없는 이 페이지에서는 보이지 않는다.
+               템플릿의 .is-sticky(스크롤 시 흰 바) 스타일과 같은 방식으로 되돌린다. */
+            .navbar-solid {
+                position: relative;          /* 원본은 absolute → 콘텐츠 위에 겹침 */
+                background: var(--white-color);
+                box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
+                padding-bottom: 15px;
+            }
+
+            .navbar-solid .navbar-brand,
+            .navbar-solid .navbar-brand:hover {
+                color: var(--dark-color);    /* 흰색 → 검은색 */
+            }
+
+            .navbar-solid .navbar-icon {
+                background: var(--secondary-color);
+                color: var(--white-color);   /* 흰 배경 아이콘 → 민트 배경 + 흰 아이콘 */
+            }
+
+            .navbar-solid .custom-btn {
+                background: transparent;
+                border-color: var(--secondary-color);
+                color: var(--accent-dark);   /* 흰색 글자/테두리 → 민트 계열 */
+            }
+
+            .navbar-solid .custom-btn:hover {
+                background: var(--secondary-color);
+                border-color: var(--secondary-color);
+                color: var(--white-color);
+            }
+
+            .page-header {
+                background: var(--section-bg-color);
+                padding-top: 80px;           /* 네비가 자리를 차지하므로 여백 축소 */
+                padding-bottom: 80px;
+            }
+
+            .page-header .breadcrumb-link {
+                font-size: var(--menu-font-size);
+                font-weight: var(--font-weight-bold);
+                color: var(--accent-dark);
+                text-transform: uppercase;
+            }
+
+            /* services-thumb 를 기술카드용으로 축소 변형 (아이콘 영역이 없으므로 아래 여백을 줄임) */
+            .tech-thumb {
+                background: var(--white-color);
+                border: 2px solid var(--border-color);
+                border-radius: var(--border-radius-medium);
+                padding: 35px;
+                height: 100%;
+                transition: all 0.5s;
+            }
+
+            .tech-thumb:hover {
+                border-color: var(--secondary-color);
+                transform: translateY(-8px);
+            }
+
+            .tech-thumb-icon {
+                font-size: 42px;
+                color: var(--primary-color);
+                line-height: normal;
+            }
+
+            .tech-thumb h4 {
+                font-size: var(--h5-font-size);
+                margin-top: 15px;
+                margin-bottom: 20px;
+            }
+
+            /* 기술 태그 (Bootstrap 의 badge 대신 템플릿 색상으로 직접 정의) */
+            .tech-tag {
+                display: inline-block;
+                background: var(--section-bg-color);
+                border: 1px solid var(--border-color);
+                border-radius: var(--border-radius-large);
+                color: var(--p-color);
+                font-size: 16px;
+                font-weight: var(--font-weight-medium);
+                padding: 6px 16px;
+                margin: 0 6px 10px 0;
+            }
+
+            .tech-tag:hover {
+                background: var(--secondary-color);
+                border-color: var(--secondary-color);
+                color: var(--white-color);
+            }
+
+            /* 숙련도 그래프 */
+            .skill-label {
+                font-size: var(--p-font-size);
+                font-weight: var(--font-weight-medium);
+                color: var(--dark-color);
+                margin-bottom: 8px;
+            }
+
+            .skill-bar {
+                background: var(--border-color);
+                border-radius: var(--border-radius-large);
+                height: 10px;
+                overflow: hidden;
+                margin-bottom: 28px;
+            }
+
+            .skill-bar span {
+                display: block;
+                height: 100%;
+                background: var(--secondary-color);
+                border-radius: var(--border-radius-large);
+            }
+
+            /* 작업 흐름(타임라인) */
+            .flow-item {
+                border-left: 2px solid var(--border-color);
+                padding-left: 30px;
+                padding-bottom: 35px;
+                position: relative;
+            }
+
+            .flow-item:last-child {
+                border-left-color: transparent;
+                padding-bottom: 0;
+            }
+
+            .flow-item::before {
+                content: '';
+                position: absolute;
+                left: -9px;
+                top: 4px;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background: var(--secondary-color);
+            }
+
+            .flow-step {
+                font-size: 16px;
+                font-weight: var(--font-weight-bold);
+                color: var(--accent-dark);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+            @media screen and (max-width: 991px) {
+                .page-header {
+                    padding-top: 120px;
+                    padding-bottom: 60px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <nav class="navbar navbar-expand-lg navbar-solid">
+            <div class="container">
+                <a href="/" class="navbar-brand">박진우</a>
+
+                <div class="d-flex align-items-center ms-auto">
+                    <i class="navbar-icon bi-arrow-left-circle me-3"></i>
+                    <a class="custom-btn btn" href="/">메인으로 돌아가기</a>
+                </div>
+            </div>
+        </nav>
+
+        <main><section class="page-header"><div class="container"><p class="breadcrumb-link">기술 / 게임 UX</p><h1>게임 UX</h1><p>비대칭 추격 게임의 공간과 장애물이 플레이어의 선택에 주는 영향을 살펴봅니다.</p></div></section><section class="services section-padding"><div class="container"><h2 class="mb-4">기술 스택과 적용 방법</h2><div class="row g-4">
+<article class="col-md-6"><div class="services-thumb h-100"><h3>질문</h3><p class="tech-tag">이해도 · 조작성</p><p>플레이어가 첫 목표를 파악하는 시간을 관찰합니다.</p></div></article>
+<article class="col-md-6"><div class="services-thumb h-100"><h3>설계</h3><p class="tech-tag">과업 · 관찰 지표</p><p>각 역할에 동일한 과업을 제시합니다.</p></div></article>
+<article class="col-md-6"><div class="services-thumb h-100"><h3>기록</h3><p class="tech-tag">설문 · 행동 로그</p><p>오진입, 재시도와 주관적 난이도를 함께 기록합니다.</p></div></article>
+<article class="col-md-6"><div class="services-thumb h-100"><h3>해석</h3><p class="tech-tag">맵 수정 · 재검증</p><p>안내 표식과 장애물 위치를 바꾼 뒤 다시 비교합니다.</p></div></article></div><a class="custom-btn btn mt-4" href="/#section_3">기술 목록으로</a></div></section></main><footer class="site-footer">
+            <div class="container">
+                <div class="row">
+
+                    <div class="col-lg-12 col-12">
+                        <div class="copyright-text-wrap">
+                            <p class="mb-0">
+                                <span class="copyright-text">박진우 · 미디어소프트웨어</span>
+                                Design:
+                                <a rel="sponsored" href="https://templatemo.com" target="_blank">TemplateMo</a>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </footer>
+
+        <!-- JAVASCRIPT FILES -->
+        <script src="/js/jquery.min.js"></script>
+        <script src="/js/bootstrap.min.js"></script>
+
+    </body>
+</html>
