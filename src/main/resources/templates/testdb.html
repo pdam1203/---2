@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>데이터베이스 테스트</title></head>
+<body>
+    <h1>User List</h1>
+    <div th:if="${single}">
+        <div th:if="${data4 != null}">
+            <p>아이디(기본키) : <span th:text="${data4.id}"></span></p>
+            <p>이름 : <span th:text="${data4.name}"></span></p>
+        </div>
+        <p th:if="${data4 == null}">홍길동으로 등록된 사용자가 없습니다.</p>
+        <a th:href="@{/testdb}">전체 목록</a>
+    </div>
+    <div th:unless="${single}">
+        <table border="1">
+            <thead><tr><th>아이디</th><th>이름</th><th>나이</th><th>성별</th></tr></thead>
+            <tbody>
+                <tr th:each="user : ${users}">
+                    <td th:text="${user.id}"></td>
+                    <td th:text="${user.name}"></td>
+                    <td th:text="${user.age}"></td>
+                    <td th:text="${user.gender}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(users)}"><td colspan="4">등록된 사용자가 없습니다.</td></tr>
+            </tbody>
+        </table>
+        <p><a th:href="@{/testdb/single}">홍길동 단일 조회</a></p>
+    </div>
+    <a th:href="@{/}">포트폴리오로 돌아가기</a>
+</body>
+</html>

@@ -19,3 +19,47 @@ Java 25와 Spring Boot 4.1.1로 만든 Maven 프로젝트입니다. VS Code에�
 Chrome에서 렌더링한 메인 화면을 확인했다. 390×844와 1440×900 모두 문서 너비가 화면 너비와 일치했고 5개 섹션의 이미지가 모두 로드됐다. 폼의 모든 label이 입력 요소와 연결됐다.
 
 Lighthouse 성능 점수는 미측정이다. 코드에서 확인한 점검 후보는 창의 load 이벤트 후 1초 동안 사라지는 전체 화면 로더와, 첫 화면 밖의 프로젝트 이미지도 초기에 요청하는 구성이다. 모바일에서 지연이 커지는지는 실제 보고서의 LCP와 네트워크 워터폴로 확인한다. Lighthouse CLI를 설치한 PC에서는 서버 실행 후 PowerShell에서 `.\tools\performance.ps1`을 실행한다. PC와 모바일 보고서(HTML·JSON)는 target/lighthouse에 저장되며, 절감 시간 추정치가 있는 상위 두 항목을 콘솔에 출력한다.
+
+## 4주차 MySQL 연동과 사용자 조회
+
+이 버전의 기본 화면은 3주차 포트폴리오다. 실행 환경은 JDK 25, MySQL Server 8.x이며 기본 DB 주소는 localhost:3306이다.
+
+### Windows에서 실행
+
+1. MySQL 서버를 시작한다. VS Code에서 pom.xml이 보이는 프로젝트 폴더를 연다.
+2. PowerShell 터미널에서 아래 명령을 실행하고 로컬 MySQL 암호를 입력한다. 초기 계정은 root이며 다른 계정은 먼저 $env:DB_USER를 지정한다. 해당 계정에는 spring DB와 실습 테이블을 만들고 데이터를 읽고 쓸 권한이 필요하다.
+3. 로그에 HikariPool의 Start completed와 Started DemoApplication이 출력되면 브라우저로 http://localhost:8080/testdb 에 접속한다. 첫 Maven 실행에는 의존성 다운로드를 위한 인터넷 연결이 필요하다.
+
+```powershell
+powershell -NoProfile -File .\start-lab.ps1
+```
+
+실행 스크립트는 lab 프로필로 spring DB를 만들고 엔티티로 테이블을 생성한 뒤, [예시 INSERT와 SELECT](sql/02-users.sql)를 실행한다. 실습 데이터 네 건이 이미 있으면 같은 이름을 다시 삽입하지 않는다. 암호는 소스에 저장하지 않는다.
+
+### 강의 순서대로 직접 실행
+
+1. VS Code Database Client의 MySQL 연결에 localhost, 3306, 자신의 사용자명과 암호를 입력하고 연결한다. [DB 생성 SQL](sql/01-create.sql)을 먼저 실행한다. 계정 권한을 바꾸지 않으므로 FLUSH PRIVILEGES는 필요하지 않다.
+2. 기본 프로필로 터미널에서 계정 환경 변수 DB_USER, DB_PASSWORD를 설정한 뒤 `.\mvnw.cmd spring-boot:run`을 실행한다. JPA가 testdb를 생성한다.
+3. DB 확장에서 spring 스키마를 새로 고친다. 빈 목록과 단일 조회 화면을 확인한 후 sql/02-users.sql을 열어 실행한다. SELECT 결과와 웹 목록을 비교한다. DB가 비어 있을 때 최초로 입력한 경우 기본키는 통상 1부터 시작하며 기존 데이터가 있으면 번호가 다를 수 있다.
+
+| 주소 | 확인할 내용 |
+| --- | --- |
+| / | 포트폴리오와 기술별 상세 링크 |
+| /week2, /hello, /hello2 | 2주차 예제 |
+| /testdb/single | 홍길동 한 명의 기본키와 이름 |
+| /testdb | 기본키 순서로 이름, 나이, 성별 출력 |
+
+[컨트롤러](src/main/java/com/example/demo/controller/DemoController.java) → [서비스](src/main/java/com/example/demo/model/service/TestService.java) → [리포지토리](src/main/java/com/example/demo/model/repository/TestRepository.java) → [엔티티](src/main/java/com/example/demo/model/domain/TestDB.java). 목록은 [testdb.html](src/main/resources/templates/testdb.html)의 th:each로 렌더링한다.
+
+### 검증 결과
+
+JDK 25 컴파일과 Lombok 처리를 확인했다. 격리된 MySQL 8.0.44에 예시 INSERT를 두 번 실행하고 다음 네 행을 조회했다.
+
+| 아이디 | 이름 | 나이 | 성별 |
+| --- | --- | --- | --- |
+| 1 | 홍길동 | 25 | 남 |
+| 2 | 아저씨 | 40 | 남 |
+| 3 | 김영희 | 30 | 여 |
+| 4 | 이철수 | 22 | 남 |
+
+이 조회 결과를 테스트용 리포지토리에 공급해 서비스·컨트롤러·Thymeleaf를 검증했다. 포트폴리오, 2주차 화면 세 개, 기술 상세 네 개, 단일·전체 조회 두 개가 모두 200을 반환했다. 실제 PC의 MySQL과 Spring 사이의 JDBC 연결은 작업 환경의 로컬 네트워크 제한으로 확인하지 못했다.
