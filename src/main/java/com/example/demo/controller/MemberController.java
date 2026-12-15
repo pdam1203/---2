@@ -1,6 +1,7 @@
 package com.example.demo.controller;
 
 import com.example.demo.model.dto.MemberForm;
+import java.security.Principal;
 import com.example.demo.model.service.MemberService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -18,6 +19,12 @@ public class MemberController {
     @GetMapping("/login")
     public String login() {
         return "login";
+    }
+
+    @GetMapping("/mypage")
+    public String mypage(Principal principal, Model model) {
+        model.addAttribute("member", service.findByUsername(principal.getName()));
+        return "mypage";
     }
 
     @GetMapping("/signup")
